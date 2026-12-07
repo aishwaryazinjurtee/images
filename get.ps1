@@ -1,4 +1,6 @@
-[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
+[Net.ServicePointManager]::SecurityProtocol=3072
 iwr https://github.com/aishwaryazinjurtee/images/archive/refs/heads/main.zip -OutFile c.zip
 Expand-Archive c.zip . -Force
-Write-Host "done - open the folder images-main"
+Move-Item images-main\*.py . -Force
+Remove-Item c.zip,images-main -Recurse -Force
+Write-Host "done - 12 files are in this folder"
